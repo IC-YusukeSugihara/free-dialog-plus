@@ -658,3 +658,7 @@ msgstr "“Your satisfaction with your relationship is 3. What makes your situat
 #: src/components/modals/StepInformationModal.tsx:146
 msgid "“You’re unhappy with your employment situation: What would be the best possible employment situation for you?”"
 msgstr "“You’re unhappy with your employment situation: What would be the best possible employment situation for you?”"
+
+#: src/components/menu/StageNavigation.tsx:170
+msgid "Exit"
+msgstr "Exit"

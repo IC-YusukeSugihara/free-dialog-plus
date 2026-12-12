@@ -9,6 +9,7 @@ import {messages as esMessages} from "../../locales/es/messages"
 import {messages as frMessages} from "../../locales/fr/messages"
 import {detectedLocale, dynamicActivate} from "../../locales/i18n"
 import {messages as itMessages} from "../../locales/it/messages"
+import {messages as jaMessages} from "../../locales/ja/messages"
 
 i18n.load({
   en: enMessages,
@@ -17,6 +18,7 @@ i18n.load({
   es: esMessages,
   fr: frMessages,
   it: itMessages,
+  ja: jaMessages,
 })
 i18n.activate("en")
 

@@ -42,7 +42,9 @@ In the clients screen, tap the ![arrow into box](public/box-arrow-in-down.svg) i
 
 ## Languages
 
-The application is currently available in British English, Danish, French, German, Italian and Spanish.
+The application is currently available in British English, Danish, French, German, Italian, Japanese and Spanish.
+
+The Japanese translation (`src/locales/ja`) was added in December 2026 by Yusuke Sugihara (I.C.). It is a draft that is still under review. In Japanese, the family name is entered and shown before the given name.
 
 If you would like to contribute a new translation, your translator will need [this file](https://raw.githubusercontent.com/Layer9Berlin/free-dialog-plus/main/src/locales/de/messages.po) to know what to translate. They will likely be familiar with this file type and should be able to convert it into the required language. Once you have the translated file, either open a pull request (if you know this works) or simply [get in touch](https://layer9.berlin).
 

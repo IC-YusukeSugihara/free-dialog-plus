@@ -166,7 +166,9 @@ const ExitButton = ({clientId}: {clientId?: string}) => {
       <span>
         <i className="bi bi-chevron-double-left" />
       </span>
-      <span className="d-none d-md-inline">&nbsp;Exit</span>
+      <span className="d-none d-md-inline">
+        &nbsp;<Trans>Exit</Trans>
+      </span>
     </NavLink>
   )
 }

@@ -9,6 +9,7 @@ import {DanishFlag} from "../icons/flags/DanishFlag"
 import {FrenchFlag} from "../icons/flags/FrenchFlag"
 import {GermanFlag} from "../icons/flags/GermanFlag"
 import {ItalianFlag} from "../icons/flags/ItalianFlag"
+import {JapaneseFlag} from "../icons/flags/JapaneseFlag"
 import {SpanishFlag} from "../icons/flags/SpanishFlag"
 
 export const LanguageSwitchModal = ({
@@ -54,6 +55,11 @@ export const LanguageSwitchModal = ({
       localeCode: "it",
       language: "Italiano",
       flag: <ItalianFlag />,
+    },
+    {
+      localeCode: "ja",
+      language: "日本語",
+      flag: <JapaneseFlag />,
     },
   ]
 

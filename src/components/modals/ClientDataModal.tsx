@@ -1,7 +1,9 @@
+import {i18n} from "@lingui/core"
 import {t, Trans} from "@lingui/macro"
 import {useEffect, useMemo, useRef} from "react"
 import {Modal} from "react-bootstrap"
 import {v4 as uuid} from "uuid"
+import {isFamilyNameFirst} from "../../locales/i18n"
 import {Client} from "../../types/Client"
 import {TextInput} from "../form/TextInput"
 import {AddClientIcon, DoneIcon, EditIcon} from "../icons/BootstrapIcons"
@@ -57,6 +59,7 @@ export const ClientDataModal = ({
   }, [initialData])
 
   const isEditing = useMemo(() => !!initialData, [initialData])
+  const familyNameFirst = isFamilyNameFirst(i18n.locale)
 
   const onConfirm = () =>
     confirm({
@@ -67,26 +70,51 @@ export const ClientDataModal = ({
     })
 
   return (
-    <Modal show={show} onHide={close} onExited={exited} onShow={() => firstNameRef.current?.focus()}>
+    <Modal
+      show={show}
+      onHide={close}
+      onExited={exited}
+      onShow={() => (familyNameFirst ? lastNameRef : firstNameRef).current?.focus()}
+    >
       <Modal.Header closeButton className="pe-4">
         <Modal.Title>
           <ModalTitle isEditing={isEditing} />
         </Modal.Title>
       </Modal.Header>
       <Modal.Body className="p-0 m-0">
-        <TextInput
-          id="firstNameInput"
-          label={t`First name`}
-          onEnter={middleNameRef.current?.focus}
-          ref={firstNameRef}
-        />
-        <TextInput
-          id="middleNameInput"
-          label={t`Middle name`}
-          onEnter={lastNameRef.current?.focus}
-          ref={middleNameRef}
-        />
-        <TextInput id="lastNameInput" label={t`Last name`} onEnter={onConfirm} ref={lastNameRef} />
+        {familyNameFirst ? (
+          <>
+            <TextInput
+              id="lastNameInput"
+              label={t`Last name`}
+              onEnter={() => firstNameRef.current?.focus()}
+              ref={lastNameRef}
+            />
+            <TextInput
+              id="firstNameInput"
+              label={t`First name`}
+              onEnter={() => middleNameRef.current?.focus()}
+              ref={firstNameRef}
+            />
+            <TextInput id="middleNameInput" label={t`Middle name`} onEnter={onConfirm} ref={middleNameRef} />
+          </>
+        ) : (
+          <>
+            <TextInput
+              id="firstNameInput"
+              label={t`First name`}
+              onEnter={middleNameRef.current?.focus}
+              ref={firstNameRef}
+            />
+            <TextInput
+              id="middleNameInput"
+              label={t`Middle name`}
+              onEnter={lastNameRef.current?.focus}
+              ref={middleNameRef}
+            />
+            <TextInput id="lastNameInput" label={t`Last name`} onEnter={onConfirm} ref={lastNameRef} />
+          </>
+        )}
       </Modal.Body>
       <Modal.Footer>
         <button className="btn btn-primary" onClick={onConfirm}>

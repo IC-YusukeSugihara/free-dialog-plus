@@ -1,6 +1,6 @@
 import {i18n} from "@lingui/core"
 import {detect, fromNavigator, fromStorage, fromUrl} from "@lingui/detect-locale"
-import {da, de, en, es, fr, it} from "make-plural/plurals"
+import {da, de, en, es, fr, it, ja} from "make-plural/plurals"
 
 /**
  * Add new locale and plurals data here
@@ -12,6 +12,7 @@ export const locales = {
   es: "Español",
   fr: "Français",
   da: "Dansk",
+  ja: "日本語",
 }
 i18n.loadLocaleData({
   en: {plurals: en},
@@ -20,7 +21,13 @@ i18n.loadLocaleData({
   es: {plurals: es},
   fr: {plurals: fr},
   da: {plurals: da},
+  ja: {plurals: ja},
 })
+
+/**
+ * Languages in which the family name is written before the given name
+ */
+export const isFamilyNameFirst = (locale: string): boolean => ["ja"].includes(locale)
 
 export const localeForCountryCodedLanguage = (lang: string): string => {
   if (lang.includes("-")) {

@@ -5,6 +5,7 @@ import {DanishFlag} from "../icons/flags/DanishFlag"
 import {FrenchFlag} from "../icons/flags/FrenchFlag"
 import {GermanFlag} from "../icons/flags/GermanFlag"
 import {ItalianFlag} from "../icons/flags/ItalianFlag"
+import {JapaneseFlag} from "../icons/flags/JapaneseFlag"
 import {SpanishFlag} from "../icons/flags/SpanishFlag"
 
 export const CurrentLanguageFlag = () => {
@@ -20,6 +21,8 @@ export const CurrentLanguageFlag = () => {
       return <FrenchFlag />
     case "it":
       return <ItalianFlag />
+    case "ja":
+      return <JapaneseFlag />
     case "da":
       return <DanishFlag />
     default:

@@ -1,5 +1,7 @@
+import {i18n} from "@lingui/core"
 import {MouseEventHandler} from "react"
 import {NavLink} from "react-router-dom"
+import {isFamilyNameFirst} from "../../../../locales/i18n"
 import {Client} from "../../../../types/Client"
 import {DeleteRowButton} from "../../../buttons/DeleteRowButton"
 import {EditRowButton} from "../../../buttons/EditRowButton"
@@ -61,7 +63,12 @@ export const ClientRow = ({
           <ClientRowIcon isSelected={isSelected} selectModeActive={selectModeActive} />
         </span>
         <span className="d-inline-block text-truncate">
-          {[client.first, client.middle, client.last].filter((component) => component?.length).join(" ")}
+          {(isFamilyNameFirst(i18n.locale)
+            ? [client.last, client.first, client.middle]
+            : [client.first, client.middle, client.last]
+          )
+            .filter((component) => component?.length)
+            .join(" ")}
         </span>
       </NavLink>
       <div className="d-flex">
